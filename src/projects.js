@@ -7,8 +7,68 @@ const K = '/projects/kpi'
 const C = '/projects/cars'
 const S = '/projects/sanad'
 const O = '/projects/onboarding'
+const P = '/projects/coach'
 
 export const projects = [
+  {
+    slug: 'pl300-coach',
+    title: 'PL-300 Study Coach',
+    subtitle: 'Python · PySide6 · AI vision · Power BI practice',
+    img: `${P}/check-close.png`,
+    alt: 'PL-300 coach next to Power BI, judging a relationship step as close',
+    problem: 'Studying for PL-300, I could do a step in Power BI but had no way to know if I did it right, and sample answers never said why.',
+    points: [
+      'A side window next to Power BI: one shortcut sends a screenshot to an AI model, which answers right, wrong or close, with the reason.',
+      '38 lessons across all exam domains. Each starts with theory cards from Microsoft Learn and a quick question.',
+      'Mistakes are saved and come back a day later, and a 291-question bank shows readiness per domain.',
+    ],
+    tags: ['Python', 'PySide6', 'OpenRouter', 'Power BI', 'DAX', 'Claude Code'],
+    meta: [
+      ['Role', 'Built it for my own exam prep'],
+      ['Content', '38 lessons · 442 theory cards · 291 exam questions'],
+      ['Checking', 'DeepSeek on OpenRouter, with Claude Sonnet and Gemini as fallbacks'],
+      ['Cost', 'Under $0.001 per check, $0.50 daily cap'],
+    ],
+    sections: [
+      {
+        kind: 'video',
+        title: 'Walkthrough',
+        body: ['I answer a quick DAX question wrong and ask the coach to explain more. Then, in the relationships lesson, I build the relationship but forget to press Save, and the coach calls it close.'],
+        src: `${P}/coach-demo.mp4`,
+        poster: `${P}/coach-poster.png`,
+      },
+      {
+        kind: 'text',
+        title: 'How a check works',
+        body: [
+          'Each step shows only the goal, not the solution. I do it in Power BI and press Ctrl+Shift+Space.',
+          'The coach captures the Power BI window and sends it with the step text and the matching Microsoft Learn passage. The answer comes back color-coded: what is wrong, the rule behind it, and an exam trap. Hint and solution stay behind buttons until I ask for them.',
+        ],
+      },
+      {
+        kind: 'images',
+        title: 'Three verdicts on the same lesson',
+        body: ['Right: one-to-many from Region to Sales. Wrong: many-to-many where one-to-many was needed. Close: the relationship was set up but not saved.'],
+        cols: 3,
+        images: [
+          { src: `${P}/check-correct.png`, alt: 'Coach verdict: correct relationship' },
+          { src: `${P}/check-wrong.png`, alt: 'Coach verdict: wrong, many-to-many instead of one-to-many' },
+          { src: `${P}/check-close.png`, alt: 'Coach verdict: close, Save not pressed' },
+        ],
+      },
+      {
+        kind: 'images',
+        title: 'Lessons',
+        body: ['Lessons follow the four exam domains: prepare, model, visualize and manage. Progress is saved per lesson, and the coach reopens the last one.'],
+        images: [{ src: `${P}/lessons.png`, alt: 'Part of the 38-lesson list next to Power BI' }],
+      },
+      {
+        kind: 'text',
+        title: 'Note',
+        body: ['Built with Claude Code. Practice files are training data, not real company data.'],
+      },
+    ],
+  },
   {
     slug: 'onboarding',
     title: 'Employee Onboarding & IT Access System',
